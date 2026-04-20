@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Book
+from .models import Student
+from django.db.models import Q
+from django.db.models import Count, Sum, Avg, Max, Min
 
 def index(request): 
     name = request.GET.get("name") or "world!" # add this line
@@ -75,7 +78,7 @@ def __getBooksList():
 
 def simple_query(request):
     mybooks=Book.objects.filter(title__icontains='and')
-    # mybooks=Book.objects.filter(author__icontains='and')
+    mybooks=Book.objects.filter(author__icontains='and')
     # mybooks=Book.objects.all()
     return render(request, 'bookmodule/bookList.html', {'books':mybooks})
 
@@ -85,3 +88,40 @@ def lookup_query(request):
         return render(request, 'bookmodule/bookList.html', {'books':mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+    
+def task1(request):
+    books = Book.objects.filter(Q(price__lte=80))
+    books = Book.objects.filter(Q(price__gte=80))
+    return render(request, 'bookmodule/task1.html', {'books':books})
+
+def task2(request):
+    books = Book.objects.filter(
+        Q(edition__gte=3) &
+        (Q(title__icontains='co') | Q(author__icontains='co'))
+    )
+    return render(request, 'bookmodule/task2.html', {'books':books})
+
+def task3(request):
+    books = Book.objects.filter(
+        Q(edition__lt=3) &
+        ~(Q(title__icontains='co') | Q(author__icontains='co'))
+    )
+    return render(request, 'bookmodule/task3.html', {'books':books})
+
+def task4(request):
+    books = Book.objects.all().order_by('title')
+    return render(request, 'bookmodule/task4.html', {'books':books})
+
+def task5(request):
+    stats = Book.objects.aggregate(
+        count = Count('id'),
+        total = Sum('price'),
+        avg = Avg('price'),
+        max = Max('price'),
+        min = Min('price')
+    )
+    return render(request, 'bookmodule/task5.html', {'stats':stats})
+
+def task7(request):
+    data = Student.objects.values('address__city').annotate(count=Count('id'))
+    return render(request, 'bookmodule/task7.html', {'data': data})

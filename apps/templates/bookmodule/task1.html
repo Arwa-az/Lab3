@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1</title>
+</head>
+<body>
+    <h2>Books with price ≤ 80</h2>
+
+    {% for book in books %}
+        <p>{{ book.title }} - {{ book.price }}</p>
+    {% endfor %}
+
+</body>
+</html>

@@ -16,10 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from apps.bookmodule import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/', include("apps.bookmodule.urls")),
     path('users/', include("apps.usermodule.urls")),
-    
+    path('books/lab8/task1', views.task1),
+    path('books/lab8/task2', views.task2),
+    path('books/lab8/task3', views.task3),
+    path('books/lab8/task4', views.task4),
+    path('books/lab8/task5', views.task5),
+    path('books/lab8/task7', views.task7),
 ]

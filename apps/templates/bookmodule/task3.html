@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3</title>
+</head>
+<body>
+    <h2>Books editions ≤ 3 and NOT contains 'co'</h2>
+
+    {% for book in books %}
+        <p>{{ book.title }} - {{ book.author }} - {{ book.editions }}</p>
+    {% endfor %}
+
+</body>
+</html>
