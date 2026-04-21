@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html>
 <head>
     <title>Task 1</title>
@@ -9,6 +9,35 @@
     {% for book in books %}
         <p>{{ book.title }} - {{ book.price }}</p>
     {% endfor %}
+
+</body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1</title>
+</head>
+<body>
+
+<h2>Books Availability Percentage</h2>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Quantity</th>
+        <th>Percentage</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.quantity }}</td>
+        <td>{{ book.percentage|floatformat:2 }}%</td>
+    </tr>
+    {% endfor %}
+
+</table>
 
 </body>
 </html>

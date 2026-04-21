@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html>
 <head>
     <title>Task 5</title>
@@ -11,6 +11,32 @@
     <p>Average Price: {{ stats.avg }}</p>
     <p>Max Price: {{ stats.max }}</p>
     <p>Min Price: {{ stats.min }}</p>
+
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 5</title>
+</head>
+<body>
+    <h2>Highly Rated Books per Publisher</h2>
+
+    <table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>High Rated Count</th>
+    </tr>
+    
+    {% for pub in publishers %}
+    <tr>
+        <td>{{ pub.name }}</td>
+        <td>{{ pub.high_rated_count|default:0 }}</td>
+    </tr>
+    {% endfor %}
+    </table>
 
 </body>
 </html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 6</title>
+</head>
+<body>
+    <h2>Filtered Books per Publisher</h2>
+
+    <table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Filtered Count</th>
+    </tr>
+    
+    {% for pub in publishers %}
+    <tr>
+        <td>{{ pub.name }}</td>
+        <td>{{ pub.filtered_count|default:0 }}</td>
+    </tr>
+    {% endfor %}
+    </table>
+
+</body>
+</html>
