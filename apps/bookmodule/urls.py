@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
 
 urlpatterns = [
@@ -16,4 +16,12 @@ urlpatterns = [
     path('search', views.search_books, name='search_books'),
     path('simple/query', views.simple_query, name='simple_query'),
     path('complex/query', views.lookup_query, name='complex_query'),
+    path('lab9_part1/listbooks', views.list_books),
+    path('lab9_part1/addbook', views.add_book),
+    path('lab9_part1/editbook/<int:id>', views.edit_book),
+    path('lab9_part1/deletebook/<int:id>', views.delete_book),
+    path('lab9_part2/listbooks', views.list_books_form),
+    path('lab9_part2/addbook', views.add_book_form),
+    path('lab9_part2/editbook/<int:id>', views.edit_book_form),
+    path('lab9_part2/deletebook/<int:id>', views.delete_book_form),
 ]
